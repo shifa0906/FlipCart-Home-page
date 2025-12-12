@@ -1,7 +1,16 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100%;
+        overflow-x: hidden;
+      }
       body {
         height: 100%;
         font-family: sans-serif;
@@ -9,442 +18,518 @@
         padding: 0;
         background-color: #f0f0f0;
       }
-   
+
       .header {
-        
-         width:100%;        height: 48px; 
+        width: 100%;
+        height: 48px;
         background-color: #2874f0;
-        
-        padding: 10px 20px; 
+
+        padding: 10px 20px;
         display: flex;
         align-items: center;
         z-index: 2000;
         position: fixed;
-     
-        justify-content:space-between;
-        
-        
+
+        justify-content: space-between;
       }
       .header-logo {
-        height: 48px;  
-        width: 48px;;
+        height: 48px;
+        width: 48px;
         display: flex;
         align-items: center;
         margin-left: 100px;
-       
       }
       .header-logo img {
-        height: 30px; 
+        height: 30px;
         margin-right: 10px;
-        width:30px;
-
+        width: 30px;
       }
       .search {
-            background-color: white;
-            border-radius: 3px;
-            display: flex;
-            
-            padding: 6px;
-            width: 400px;
-            margin-left: 100px;
-            flex: 2;
-             
-            
-            
-        }
+        background-color: white;
+        border-radius: 3px;
+        display: flex;
 
-        .search input {
-          
-             border: none;
-             outline: none;  
-            width: 500px;
-            padding: 5px;
-            
+        padding: 6px;
+        width: 400px;
+        margin-left: 100px;
+        flex: 2;
+      }
+
+      .search input {
+        border: none;
+        outline: none;
+        width: 500px;
+        padding: 5px;
+      }
+      .header-right {
+        display: flex;
+        flex: 1;
+        justify-content: space-evenly;
+        align-items: right;
+        margin-right: 100px;
+      }
+
+      .header-right a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+      }
+      .nav {
+        width: 100%;
+        background-color: white;
+
+        padding: 70px 0px 10px 0px;
+        text-align: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 20px;
+
+        -webkit-overflow-scrolling: touch;
+      }
+      .nav ul::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav li {
+        flex: 0 0 auto;
+        text-decoration: none;
+        color: #212121;
+        font-weight: 500;
+        text-align: center;
+      }
+
+      .nav li a {
+        text-decoration: none;
+        color: #212121;
+        font-weight: 500;
+
+        text-align: center;
+      }
+
+      .nav li img {
+        height: 90px;
+      }
+      .nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .banner {
+        width: 100%;
+        margin-top: 20px;
+        border: 0 solid white;
+      }
+
+      .catogory {
+        padding: 20px;
+        background-color: white;
+        margin: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .catogory h2 {
+        margin-bottom: 20px;
+      }
+
+      .product-list {
+        display: flex;
+        flex-wrap: wrap;
+
+        justify-content: space-evenly;
+      }
+
+      .product {
+        text-align: center;
+        margin-right: 20px;
+        min-width: 140px;
+      }
+
+      .product img {
+        height: 150px;
+        object-fit: contain;
+        margin-bottom: 10px;
+      }
+
+      .product p {
+        margin-top: 10px;
+      }
+
+      .footer {
+        background-color: rgb(47, 46, 46);
+        padding: 20px;
+
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: auto;
+
+        -webkit-overflow-scrolling: touch;
+      }
+      .footer-container {
+        flex: 0 0 230px;
+        padding: 10px 20px;
+      }
+
+      .footer::-webkit-scrollbar {
+        display: none;
+      }
+
+      .footer-container h4 {
+        font-weight: lighter;
+        color: rgb(186, 184, 184);
+        margin-bottom: 10px;
+        padding: 0 0 0 0px;
+        font-size: 13px;
+      }
+
+      .footer-container ul {
+        list-style: none;
+        padding: 0 0 0 0px;
+      }
+
+      .footer-container ul li {
+        color: white;
+        margin-bottom: 5px;
+      }
+      .footer-container p {
+        color: white;
+        font-size: 13px;
+        padding: 0px 0px;
+        line-height: 18px;
+      }
+      .footer-container a {
+        font-style: none;
+        font-size: 13px;
+        text-decoration: none;
+        color: #f0f0f0;
+      }
+      .border-left {
+        border-left: 1px solid #504f4f;
+        padding-left: 50px;
+      }
+      @media (max-width: 768px) {
+        .header {
+          flex-wrap: wrap;
+          height: auto;
+          gap: 10px;
+          left: 0;
+          right: 0;
+          width: 100%;
         }
         .header-right {
-            display: flex;
-           flex: 1;
-            justify-content:space-evenly;
-            align-items:right;
-            margin-right: 100px;
+          width: 100%;
+          justify-content: space-between;
+          margin-right: 0;
         }
-
-        .header-right a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
+        .header-logo {
+          margin-left: 0;
         }
-        .nav {
-             width: 100%;
-            background-color: white;
-            
-            padding: 70px 20px 10px 20px;
-            text-align: center;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        .search {
+          width: 100%;
+          max-width: 500px;
+          margin-left: 0;
         }
-
-        .nav ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            
-            display: flex;
-            justify-content: space-between;
+        .search input {
+          width: 100%;
         }
-
-        .nav li {
-          
-          text-decoration: none;
-          color: #212121;
-          font-weight: 500;
-          text-align: center;
-          
       }
-
-        .nav li a {
-          
-            text-decoration: none;
-            color: #212121;
-            font-weight: 500;
-         
-            text-align: center;
-            
-        }
-
-        .nav li img {
-          height: 90px;
-        
-          
-      }
-
-      
-        .banner {
-            width: 100%;
-            margin-top: 20px;
-            border:0 solid white;
-           
-        }
-
-      
-
-        .catogory {
-            padding: 20px;
-            background-color: white;
-            margin: 20px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        .catogory h2 {
-            margin-bottom: 20px;
-        }
-
-        .product-list {
-            display: flex;
-            justify-content: space-evenly;
-        }
-
-        .product {
-            text-align: center;
-            margin-right: 20px;
-    min-width: 150px;
-        }
-
-        .product img {
-            
-            height: 150px;
-         object-fit: contain; 
-          margin-bottom: 10px;
-        }
-
-        .product p {
-            margin-top: 10px;
-        }
-
-        .footer {
-            background-color:rgb(47, 46, 46);
-            padding: 20px;
-            display: flex;
-            
-            justify-content: space-around;
-        }
-
-        .footer-container {
-            width: 20%;
-            margin-bottom: 20px;
-            padding: 10px 40px;
-
-        }
-
-        .footer-container h4 {
-          font-weight: lighter;
-          color: rgb(186, 184, 184);
-            margin-bottom: 10px;
-            padding:0 0 0 0px;
-            font-size: 13px;
-        }
-
-        .footer-container ul {
-            list-style: none;
-            padding:0 0 0 0px;
-        }
-
-        .footer-container ul li {
-           color: white; 
-            margin-bottom: 5px;
-        }
-        .footer-container  p {
-          color: white;
-          font-size: 13px;
-          padding: 20px 10px;;
-          line-height: 18px;
-        }
-        .footer-container  a {
-         font-style: none;
-         font-size: 13px;
-         text-decoration: none;
-         color: #f0f0f0;
-        }
-      .border-left{
-      border-left: 1px solid #504f4f ;  
-      padding-left: 50px;
-      }
-      
     </style>
   </head>
   <body>
-    
-      <header>
-        <div class="header">
+    <header>
+      <div class="header">
         <img class="header-logo" src="cart-logo.webp" alt="logo" />
         <div class="search">
           <input
             type="text"
             name="search"
-            value="Search for Brands,Products and More">
-          </div>
-        
+            placeholder="Search for Brands,Products and More"
+          />
+        </div>
+
         <div class="header-right">
           <a href="#">Login</a>
           <a href="#">Cart</a>
           <a href="#">Become a Seller</a>
+        </div>
       </div>
-    </div>
-      </header>
-      <nav class="nav">
-        <ul>
-            <li><a href="#"><img src="flipcartImage/kilos.png" alt="kilos"></br>Kilos</a></li>
-            <li><a href="#"><img src="flipcartImage/mobiles.png" alt="mobile"></br>Mobiles</a></li>
-            <li><a href="#"><img src="flipcartImage/fashion.png" alt="fashion"></br>Fashion</a></li>
-            <li><a href="#"><img src="flipcartImage/electronics.png "alt="electronics"></br>Electronics</a></li>
-            <li><a href="#"><img src="flipcartImage/home.png" alt="home"></br>Home & Furniture</a></li>
-            <li><a href="#"><img src="flipcartImage/appliance.png" alt="appliance"></br>Appliances</a></li>
-            <li><a href="#"><img src="flipcartImage/flight.png" alt="flight"></br>Flight Bookings</a></li>
-            <li><a href="#"><img src="flipcartImage/beauty toys.png" alt="Beauty"></br>Beauty, Toys & More</a></li>
-            <li><a href="#"><img src="flipcartImage/two wheeler.png" alt="2 wheeler"></br>Two Wheelers</a></li>
-        </ul>
+    </header>
+    <nav class="nav">
+      <ul>
+        <li>
+          <a href="#" class="nav-item"
+            ><img src="flipcartImage/kilos.png" alt="kilos" /><span
+              >Kilos</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav-item"
+            ><img src="flipcartImage/mobiles.png" alt="mobile" /><span
+              >Mobiles</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav-item"
+            ><img src="flipcartImage/fashion.png" alt="fashion" /><span
+              >Fashion</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav-item"
+            ><img src="flipcartImage/electronics.png " alt="electronics" /><span
+              >Electronics</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav-item"
+            ><img src="flipcartImage/home.png" alt="home" /><span
+              >Home & Furniture</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav-item"
+            ><img src="flipcartImage/appliance.png" alt="appliance" /><span
+              >Appliances</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav-item"
+            ><img src="flipcartImage/flight.png" alt="flight" /><span
+              >Flight Bookings</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav-item"
+            ><img src="flipcartImage/beauty toys.png" alt="Beauty" /><span
+              >Beauty, Toys & More</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav-item"
+            ><img src="flipcartImage/two wheeler.png" alt="2 wheeler" /><span
+              >Two Wheelers</span
+            ></a
+          >
+        </li>
+      </ul>
     </nav>
     <div class="banner">
-      
-        <img src="flipcartImage/banner.png" alt="Banner Image">
-        
-   
+      <img src="flipcartImage/banner.png" alt="Banner Image" />
     </div>
-    
 
     <div class="catogory">
       <h2>Best of Electronics</h2>
       <div class="product-list">
-          <div class="product">
-              <img src="flipcartImage/earbud.png" alt="earbud">
-              <p>Best Truewireless H...</p>
-            <p>Grab Now</p>
-          </div>
-          <div class="product">
-              <img src="flipcartImage/ASUS Monitor.png" alt="asus monitor">
-              <p>ASUS Monitor</p>
-            <p>From ₹14999</p>
-          </div>
-          <div class="product">
-              <img src="flipcartImage/fast watcg.png" alt="fast track watches">
-              <p>Fasttrack Smartwatches</p>
-              <p>From ₹1,399</p>
-          </div>
-          <div class="product">
-              <img src="flipcartImage/shaver.png" alt="shaver">
-              <p>Best of Shavers</p>
-              <p>From ₹1,649</p>
-          </div>
-          <div class="product">
-              <img src="flipcartImage/mobile speaker.png" alt="mobile speaker">
-              <p>Best Selling Mobile S...</p>
-              <p>From ₹499*</p>
-          </div>
-          <div class="product">
-              <img src="flipcartImage/monitor.png" alt="monitor">
-              <p>monitor</p>
-              <p>From ₹8279</p>
-          </div>
+        <div class="product">
+          <img src="flipcartImage/earbud.png" alt="earbud" />
+          <p>Best Truewireless H...</p>
+          <p>Grab Now</p>
+        </div>
+        <div class="product">
+          <img src="flipcartImage/ASUS Monitor.png" alt="asus monitor" />
+          <p>ASUS Monitor</p>
+          <p>From ₹14999</p>
+        </div>
+        <div class="product">
+          <img src="flipcartImage/fast watcg.png" alt="fast track watches" />
+          <p>Fasttrack Smartwatches</p>
+          <p>From ₹1,399</p>
+        </div>
+        <div class="product">
+          <img src="flipcartImage/shaver.png" alt="shaver" />
+          <p>Best of Shavers</p>
+          <p>From ₹1,649</p>
+        </div>
+        <div class="product">
+          <img src="flipcartImage/mobile speaker.png" alt="mobile speaker" />
+          <p>Best Selling Mobile S...</p>
+          <p>From ₹499*</p>
+        </div>
+        <div class="product">
+          <img src="flipcartImage/monitor.png" alt="monitor" />
+          <p>monitor</p>
+          <p>From ₹8279</p>
+        </div>
       </div>
     </div>
     <div>
+      <div class="catogory">
+        <h2>Beauty, Food, Toys & more</h2>
+        <div class="product-list">
+          <div class="product">
+            <img src="flipcartImage/cycle.png" alt="Electric Cycle" />
+            <p>Electric Cycle</p>
+            <p>Up to 40% Off</p>
+          </div>
+          <div class="product">
+            <img src="flipcartImage/dryfruits.png" alt="Dry Fruits" />
+            <p>Dry Fruits</p>
+            <p>Upto 75% Off</p>
+          </div>
+          <div class="product">
+            <img src="flipcartImage/action toy.png" alt="Action Toy" />
+            <p>Best of Action Toys</p>
+            <p>Up to 70% Off</p>
+          </div>
+
+          <div class="product">
+            <img src="flipcartImage/microphone.png" alt="Microphone" />
+            <p>Microphone</p>
+            <p>From ₹159</p>
+          </div>
+          <div class="product">
+            <img
+              src="flipcartImage/treadmill.png"
+              alt="Treadmill"
+              width="140px"
+            />
+            <p>Treadmill, Exercise B...</p>
+            <p>Up to 70% Off</p>
+          </div>
+          <div class="product">
+            <img src="flipcartImage/yogamat.png" alt="yogamat" />
+            <p>Yoga Mat</p>
+            <p>From ₹159</p>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="catogory">
-      <h2>Beauty, Food, Toys & more</h2>
-    <div class="product-list">
-      <div class="product">
-          <img src="flipcartImage/cycle.png" alt="Electric Cycle">
-          <p>Electric Cycle</p>
-          <p>Up to 40% Off</p>
-      </div>
-      <div class="product">
-          <img src="flipcartImage/dryfruits.png" alt="Dry Fruits">
-          <p>Dry Fruits</p>
-          <p>Upto 75% Off</p>
-      </div>
-      <div class="product">
-          <img src="flipcartImage/action toy.png" alt="Action Toy">
-          <p>Best of Action Toys</p>
-          <p>Up to 70% Off</p>
-      </div>
-      <div class="product">
-          <img src="flipcartImage/guitar.png" alt="Guitar">
-          <p>Guitar</p>
-          <p>Up to 70% Off</p>
-      </div>
-      <div class="product">
-          <img src="flipcartImage/microphone.png" alt="Microphone">
-          <p>Microphone</p>
-          <p>From ₹159</p>
-      </div>
-      <div class="product">
-          <img src="flipcartImage/treadmill.png" alt="Treadmill">
-          <p>Treadmill, Exercise B...</p>
-          <p>Up to 70% Off</p>
-      </div>
-      <div class="product">
-          <img src="flipcartImage/yogamat.png" alt="yogamat">
-          <p>Yoga Mat</p>
-          <p>From  ₹159 </p>
-      </div>
-  </div>
-</div>
-</div>
-<div class="catogory">
-  <h2>Top Deals</h2>
-  <div class="product-list">
-      <div class="product">
-        <img src="flipcartImage/ipad.png" alt="Apple iPads">
-        <p>Apple iPads</p>
-        <p>Shop Now!</p>
-      </div>
-      <div class="product">
-        <img src="flipcartImage/instax.png" alt="Instax Cameras">
-        <p>Instax Cameras</p>
-        <p>From ₹3,999</p>
-      </div>
-      <div class="product">
-        <img src="flipcartImage/camerabag.png" alt="Camera Bags">
-        <p>Camera Bags</p>
-        <p>Min 50% Off</p>
-      </div>
-      <div class="product">
-        <img src="flipcartImage/allensolly.png" alt="Allen Solly & Van He...">
-        <p>Allen Solly & Van He...</p>
-        <p>Min. 40% Off</p>
-      </div>
-      <div class="product">
-        <img src="flipcartImage/charger.png" alt="charger">
-        <p>Grab Now</p>
-        <p>From ₹49</p>
-      </div>
-      <div class="product">
-          <img src="flipcartImage/plug.png" alt="plug">
+      <h2>Top Deals</h2>
+      <div class="product-list">
+        <div class="product">
+          <img src="flipcartImage/ipad.png" alt="Apple iPads" />
+          <p>Apple iPads</p>
+          <p>Shop Now!</p>
+        </div>
+        <div class="product">
+          <img src="flipcartImage/instax.png" alt="Instax Cameras" />
+          <p>Instax Cameras</p>
+          <p>From ₹3,999</p>
+        </div>
+        <div class="product">
+          <img src="flipcartImage/camerabag.png" alt="Camera Bags" />
+          <p>Camera Bags</p>
+          <p>Min 50% Off</p>
+        </div>
+        <div class="product">
+          <img
+            src="flipcartImage/allensolly.png"
+            alt="Allen Solly & Van He..."
+          />
+          <p>Allen Solly & Van He...</p>
+          <p>Min. 40% Off</p>
+        </div>
+        <div class="product">
+          <img src="flipcartImage/charger.png" alt="charger" />
+          <p>Grab Now</p>
+          <p>From ₹49</p>
+        </div>
+        <div class="product">
+          <img src="flipcartImage/plug.png" alt="plug" />
           <p>Buy Now</p>
           <p>From ₹99</p>
         </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="catogory">
+        <h2>Furniture Deals</h2>
+        <div class="product-list">
           <div class="product">
-            <img src="flipcartImage/bata.png" alt="bata footwear">
-            <p>Bata,Khadim's...</p>
-            <p>Under ₹499</p>
+            <img src="flipcartImage/matress.png" alt="Mattresses" />
+            <p>Mattresses</p>
+            <p>From ₹2,990</p>
+          </div>
+          <div class="product">
+            <img
+              src="flipcartImage/sofa sectional.png"
+              alt="Sofa & Sectional"
+            />
+            <p>Sofa & Sectional</p>
+            <p>From ₹7,999</p>
+          </div>
+          <div class="product">
+            <img src="flipcartImage/beds.png" alt="Beds" />
+            <p>Beds</p>
+            <p>From ₹1,790</p>
+          </div>
+          <div class="product">
+            <img
+              src="flipcartImage/office chair.png"
+              alt="Office Study Chairs"
+            />
+            <p>Office Study Chairs</p>
+            <p>From ₹1,890</p>
+          </div>
+          <div class="product">
+            <img src="flipcartImage/Tv unit.png" alt="TV Units" />
+            <p>TV Units</p>
+            <p>From ₹1,249</p>
+          </div>
+
+          <div class="furniture-item">
+            <img src="flipcartImage/sofa bed.png" alt="Sofa Beds" />
+            <p>Sofa Beds</p>
+            <p>From ₹6,099</p>
+          </div>
         </div>
       </div>
-  </div>
-</div>
-<div><div class="catogory">
-  <h2>Furniture Deals</h2>
-  <div class="product-list">
-      <div class="product">
-        <img src="flipcartImage/matress.png" alt="Mattresses">
-        <p>Mattresses</p>
-        <p>From ₹2,990</p>
-      </div>
-      <div class="product">
-        <img src="flipcartImage/sofa sectional.png" alt="Sofa & Sectional">
-        <p>Sofa & Sectional</p>
-        <p>From ₹7,999</p>
-      </div>
-      <div class="product">
-        <img src="flipcartImage/beds.png" alt="Beds">
-        <p>Beds</p>
-        <p>From ₹1,790</p>
-      </div>
-      <div class="product">
-        <img src="flipcartImage/office chair.png" alt="Office Study Chairs">
-        <p>Office Study Chairs</p>
-        <p>From ₹1,890</p>
-      </div>
-      <div class="product">
-        <img src="flipcartImage/Tv unit.png" alt="TV Units">
-        <p>TV Units</p>
-        <p>From ₹1,249</p>
-      </div>
-      <div class="">
-        <img src="flipcartImage/sofa set.png" alt="Sofa set">
-        <p>Sofa</p>
-        <p>From ₹16,599</p>
-      </div>
-      <div class="furniture-item">
-        <img src="flipcartImage/sofa bed.png" alt="Sofa Beds">
-        <p>Sofa Beds</p>
-        <p>From ₹6,099</p>
     </div>
-  </div>
-</div>
-<div>
 
-  </body>
-  <footer>
-    <div class="footer">
-      <div class="footer-container">
-        <h4>ABOUT</h4>
-        <ul>
+    <footer>
+      <div class="footer">
+        <div class="footer-container">
+          <h4>ABOUT</h4>
+          <ul>
             <li><a href="#">Contact Us</a></li>
             <li><a href="#">About Us</a></li>
             <li><a href="#">Careers</a></li>
             <li><a href="#">Flipkart Stories</a></li>
             <li><a href="#">Press</a></li>
             <li><a href="#">Corporate Information</a></li>
-        </ul>
-    </div>
-    <div class="footer-container">
-        <h4>GROUP COMPANIES</h4>
-        <ul>
+          </ul>
+        </div>
+        <div class="footer-container">
+          <h4>GROUP COMPANIES</h4>
+          <ul>
             <li><a href="#">Myntra</a></li>
             <li><a href="#">Cleartrip</a></li>
             <li><a href="#">Shopsy</a></li>
-        </ul>
-    </div>
-    <div class="footer-container">
-        <h4>HELP</h4>
-        <ul>
+          </ul>
+        </div>
+        <div class="footer-container">
+          <h4>HELP</h4>
+          <ul>
             <li><a href="#">Payments</a></li>
             <li><a href="#">Shipping</a></li>
             <li><a href="#">Cancellation & Returns</a></li>
             <li><a href="#">FAQ</a></li>
-        </ul>
-    </div>
-    <div class="footer-container">
-        <h4>CONSUMER POLICY</h4>
-        <ul>
+          </ul>
+        </div>
+        <div class="footer-container">
+          <h4>CONSUMER POLICY</h4>
+          <ul>
             <li><a href="#">Cancellation & Returns</a></li>
             <li><a href="#">Terms Of Use</a></li>
             <li><a href="#">Security</a></li>
@@ -452,21 +537,29 @@
             <li><a href="#">Sitemaps</a></li>
             <li><a href="#">Grievance Redressal</a></li>
             <li><a href="#">EPR Compliance</a></li>
-        </ul>
-    </div>
-    <div class="footer-container border-left">
-        <h4>Mail Us:</h4>
-        <p>Flipkart Internet Private Limited,<br>Buildings Alyssa, Begonia &<br>Clove Embassy Tech Village,<br>Outer Ring Road, Devarabeesanahalli Village,<br>Bengaluru, 560103,<br>Karnataka, India</p>
-       
-    </div>
-    <div class="footer-container">
-        <h4>Registered Office Address:</h4>
-        <p>Flipkart Internet Private Limited,<br>Buildings Alyssa, Begonia &<br>Clove Embassy Tech Village,<br>Outer Ring Road, Devarabeesanahalli Village,<br>Bengaluru, 560103,<br>Karnataka, India<br>
-        CIN: U51109KA2012PTC066107<br>Telephone: 044-456147003 / 044-674158006</p>
-    </div>
-
-</div>
-
-
-</footer>
+          </ul>
+        </div>
+        <div class="footer-container border-left">
+          <h4>Mail Us:</h4>
+          <p>
+            Flipkart Internet Private Limited,<br />Buildings Alyssa, Begonia
+            &<br />Clove Embassy Tech Village,<br />Outer Ring Road,
+            Devarabeesanahalli Village,<br />Bengaluru, 560103,<br />Karnataka,
+            India
+          </p>
+        </div>
+        <div class="footer-container">
+          <h4>Registered Office Address:</h4>
+          <p>
+            Flipkart Internet Private Limited,<br />Buildings Alyssa, Begonia
+            &<br />Clove Embassy Tech Village,<br />Outer Ring Road,
+            Devarabeesanahalli Village,<br />Bengaluru, 560103,<br />Karnataka,
+            India<br />
+            CIN: U51109KA2012PTC066107<br />Telephone: 044-456147003 /
+            044-674158006
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>
